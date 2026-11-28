@@ -168,3 +168,14 @@ cython_debug/
 #.idea/
 
 nohup_*
+
+# Local / internal files not meant for the public repository
+nohup.out
+.vscode/
+paper.tex
+START_HERE_MODERN.md
+README_MODERN.md
+MODERN_CHANGES.md
+LEGACY_SHA256.txt
+scripts/*_errors.sh
+.cache/

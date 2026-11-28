@@ -1,4 +1,3 @@
-import hashlib
 import sys
 from pathlib import Path
 
@@ -86,16 +85,6 @@ def test_pretrained_training_defaults_are_conservative():
     assert cfg.patience == 10
     assert cfg.grad_accum_steps == 8
     assert cfg.effective_batch_size == 32
-
-
-def test_legacy_files_match_recorded_hashes():
-    root = Path(__file__).resolve().parents[1]
-    for line in (root / "LEGACY_SHA256.txt").read_text(encoding="utf-8").splitlines():
-        if not line.strip():
-            continue
-        expected, relative = line.split(maxsplit=1)
-        data = (root / relative).read_bytes()
-        assert hashlib.sha256(data).hexdigest() == expected, relative
 
 
 def test_legacy_result_header_and_row_keep_old_layout(tmp_path):
